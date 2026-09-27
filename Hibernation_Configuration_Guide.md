@@ -7,6 +7,17 @@ System: CachyOS / Arch-based Linux, Btrfs on LUKS encryption
 
 This guide explains how to configure a Btrfs swapfile for hibernation on an encrypted Arch-based Linux system. The swapfile is used as the hibernation image location.
 
+**This machine (2026-09-27):** the file is `/swap/swapfile` on subvolume `@swap` (sibling of `@`, mounted at `/swap`). It must **not** live on `@`. An active swapfile on `@` makes Btrfs refuse Snapper snapshots. See [Snapper Btrfs Snapshot Guide](./Snapper_Btrfs_Snapshot_Guide.md).
+
+Current hibernate parameters:
+
+```text
+resume=UUID=8efc9d88-2fc9-47f9-9496-2efa0f934be6
+resume_offset=109726120
+```
+
+Offset is from `sudo btrfs inspect-internal map-swapfile -r /swap/swapfile`. After changing the swapfile, update `/etc/default/limine` and run `sudo limine-update`, then **reboot before hibernating**.
+
 ## Prerequisites
 
 - Arch-based Linux distribution (CachyOS)
@@ -285,3 +296,11 @@ The hibernation configuration requires:
   - Added `org.freedesktop.login1.hibernate` to polkit rule for broader compatibility
   - Added DMS restart step after polkit changes
   - Added troubleshooting section for common polkit issues
+
+- **2026-09-27**: Moved swapfile off `@` so Snapper can snapshot root
+  - Created top-level subvolume `@swap`, mounted at `/swap` (`compress=no`)
+  - New 32G file: `/swap/swapfile` (`btrfs filesystem mkswapfile --size 32g --uuid clear`)
+  - Removed `/swapfile` from `@`
+  - `resume_offset` changed from `9733878` to `109726120`
+  - fstab: `@swap` mount + `/swap/swapfile none swap defaults 0 0`
+  - zram remains high-priority runtime swap; the file is for hibernation

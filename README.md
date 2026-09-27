@@ -4,6 +4,16 @@ My personal documentation of Linux configuration solutions and fixes.
 
 ## Contents
 
+### [Snapper Btrfs Snapshot Guide](./Snapper_Btrfs_Snapshot_Guide.md)
+How this laptop's Btrfs Snapper setup actually works after the 2026-09-27 fix: pacman pre/post snapshots of `@` only, retention 20/5, swap on `@swap` so snapshots are allowed.
+
+**Topics covered:**
+- Subvolume layout (what is and is not snapshotted)
+- Why `/swapfile` on `@` blocked all snapshots from May–Sep 2026
+- snap-pac vs timeline (clock snapshots are off)
+- Retention limits and Limine restore (`replace`)
+- Commands to list, create, and check swap is off `@`
+
 ### [Hibernation Configuration Guide](./Hibernation_Configuration_Guide.md)
 Configure Btrfs swapfile for hibernation on an encrypted Arch-based Linux system (CachyOS/LUKS).
 
