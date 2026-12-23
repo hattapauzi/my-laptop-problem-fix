@@ -4,6 +4,15 @@ My personal documentation of Linux configuration solutions and fixes.
 
 ## Contents
 
+### [Mister Download Manager Browser Preview Fix](./MisterDownloadManager_Browser_Preview_Fix.md)
+Stop Mister Download Manager from auto-capturing PDFs and browser-playable audio/video files in Chromium-based and Firefox-based browsers so they open in built-in viewers instead.
+
+**Topics covered:**
+- Where MDM stores auto-capture rules (`downloads.json` `settings.auto_types`)
+- Safely stopping MDM before editing `downloads.json` so changes are not overwritten
+- Removing PDF and browser-playable audio/video types (`PDF`, `MP3`, `MP4`, `WEBM`, etc.)
+- Restarting MDM and verifying IPC/extension pickup
+
 ### [Snapper Btrfs Snapshot Guide](./Snapper_Btrfs_Snapshot_Guide.md)
 How this laptop's Btrfs Snapper setup actually works after the 2026-09-27 fix: pacman pre/post snapshots of `@` only, retention 20/5, swap on `@swap` so snapshots are allowed.
 
